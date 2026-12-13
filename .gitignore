@@ -1,0 +1,3 @@
+# Raw .ulg logs contain GPS coordinates of where I flew - not published by default
+logs/*.ulg
+__pycache__/

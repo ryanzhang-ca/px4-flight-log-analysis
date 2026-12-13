@@ -1,0 +1,1358 @@
+{
+  "log_64": {
+    "file": "log_64_2026-12-1-13-56-38.ulg",
+    "summary": {
+      "airborne_s": 28.2,
+      "takeoff_to_landing_s": 28.2,
+      "n_takeoffs": 1,
+      "false_takeoff_detections": [
+        [
+          2.1,
+          3.6
+        ]
+      ],
+      "land_detector_lead_s": 6.2,
+      "modes": {
+        "Stabilized": 44.6
+      },
+      "max_alt_m": 5.4,
+      "horiz_path_m": null,
+      "max_horiz_from_takeoff_m": null,
+      "vert_path_m": 11.0,
+      "distance_note": "no valid horizontal position (no GPS), so horizontal distance is not reported",
+      "ended_by": "kill switch at t=39.6s, 1.4 m above the final resting point, descending at 1.7 m/s",
+      "kill_height_m": 1.4,
+      "messages": {
+        "[health_and_arming_checks] Low battery": {
+          "level": "ERROR",
+          "first_t": 11.6,
+          "count": 1
+        },
+        "[failsafe] Failsafe activated": {
+          "level": "WARNING",
+          "first_t": 11.6,
+          "count": 3
+        },
+        "[commander] Switching to Position is currently not available": {
+          "level": "WARNING",
+          "first_t": 12.0,
+          "count": 1
+        },
+        "[health_and_arming_checks] Emergency battery level": {
+          "level": "ERROR",
+          "first_t": 15.2,
+          "count": 2
+        },
+        "[commander] Kill engaged": {
+          "level": "WARNING",
+          "first_t": 39.6,
+          "count": 1
+        },
+        "[health_and_arming_checks] Preflight Fail: Flight termination active": {
+          "level": "WARNING",
+          "first_t": 39.7,
+          "count": 2
+        },
+        "[health_and_arming_checks] Preflight Fail: heading estimate not stable": {
+          "level": "WARNING",
+          "first_t": 44.6,
+          "count": 1
+        },
+        "[health_and_arming_checks] Preflight Fail: Kill switch engaged": {
+          "level": "WARNING",
+          "first_t": 44.6,
+          "count": 1
+        }
+      },
+      "info_events": [
+        [
+          -0.0,
+          "[commander] Armed by Stick gesture"
+        ],
+        [
+          2.1,
+          "[commander] Takeoff detected"
+        ],
+        [
+          3.6,
+          "[commander] Landing detected"
+        ],
+        [
+          5.2,
+          "[commander] Takeoff detected"
+        ],
+        [
+          44.6,
+          "[commander] Disarmed by kill-switch"
+        ]
+      ],
+      "is_flight": true
+    },
+    "failsafes": [
+      {
+        "flag": "battery_warning",
+        "t": 11.6,
+        "value": 1
+      }
+    ],
+    "attitude": {
+      "rms_roll_deg": 0.28,
+      "rms_pitch_deg": 0.27,
+      "rms_yaw_deg": 1.06,
+      "max_abs_roll_deg": 1.1,
+      "max_abs_pitch_deg": 0.88,
+      "max_abs_yaw_deg": 2.56,
+      "log_rate_hz": 20.0
+    },
+    "vibration": {
+      "imu0_vib_median_air": 4.5,
+      "imu0_vib_median_hover": 4.43,
+      "imu0_vib_max_air": 5.4,
+      "imu0_vib_max_log": 10.93,
+      "imu0_vib_max_log_t": 40.7,
+      "imu0_clipping_xyz": [
+        0,
+        0,
+        14
+      ],
+      "imu0_rate_hz": 1.0,
+      "imu1_vib_median_air": 4.83,
+      "imu1_vib_median_hover": 4.74,
+      "imu1_vib_max_air": 5.66,
+      "imu1_vib_max_log": 11.94,
+      "imu1_vib_max_log_t": 40.7,
+      "imu1_clipping_xyz": [
+        0,
+        0,
+        122
+      ],
+      "imu1_rate_hz": 1.0,
+      "imu0_band_hover": "green",
+      "imu0_band_air_max": "orange",
+      "imu1_band_hover": "green",
+      "imu1_band_air_max": "orange",
+      "accel_log_rate_hz": 220.0,
+      "accel_x_hp_rms_hover": 1.32,
+      "accel_x_p2p_hover": 6.66,
+      "accel_y_hp_rms_hover": 1.95,
+      "accel_y_p2p_hover": 9.5,
+      "accel_z_hp_rms_hover": 1.05,
+      "accel_z_p2p_hover": 5.19,
+      "fft_window_s": [
+        26.0,
+        37.7
+      ],
+      "fft_peaks_hz": {
+        "x": [
+          75.7,
+          18.1,
+          38.7
+        ],
+        "y": [
+          75.7,
+          37.0,
+          55.9
+        ],
+        "z": [
+          77.4,
+          17.2,
+          39.6
+        ]
+      },
+      "nyquist_hz": 110.0
+    },
+    "battery": {
+      "cells": 3,
+      "v_rest": 11.66,
+      "v_min_air": 9.83,
+      "current_at_v_min": 16.8,
+      "sag_v": 1.83,
+      "v_end": 11.52,
+      "i_mean_air": 17.6,
+      "i_max_air": 25.9,
+      "per_cell_measured": false,
+      "min_avg_cell_v": 3.28,
+      "rest_avg_cell_v": 3.89,
+      "mah_used": 154.0,
+      "mah_counter_start": 1.0,
+      "px4_remaining_start_end_pct": [
+        72.0,
+        61.0
+      ],
+      "worst_warning": "emergency",
+      "min_5v_rail": 4.82
+    },
+    "motors": {
+      "layout": [
+        {
+          "motor": 1,
+          "pos": "front-right",
+          "px": 1.0,
+          "py": 1.0,
+          "spin": "CCW"
+        },
+        {
+          "motor": 2,
+          "pos": "rear-left",
+          "px": -1.0,
+          "py": -1.0,
+          "spin": "CCW"
+        },
+        {
+          "motor": 3,
+          "pos": "front-left",
+          "px": 1.0,
+          "py": -1.0,
+          "spin": "CW"
+        },
+        {
+          "motor": 4,
+          "pos": "rear-right",
+          "px": -1.0,
+          "py": 1.0,
+          "spin": "CW"
+        }
+      ],
+      "hover_samples": 147,
+      "hover_mean_cmd": [
+        0.619,
+        0.64,
+        0.593,
+        0.608
+      ],
+      "hover_dev_pct": [
+        0.7,
+        4.0,
+        -3.6,
+        -1.2
+      ],
+      "hover_mean_pwm_us": [
+        1624.0,
+        1639.0,
+        1605.0,
+        1616.0
+      ],
+      "flagged_motors": [],
+      "front_minus_rear": -0.017,
+      "right_minus_left": -0.003,
+      "ccw_minus_cw": 0.029,
+      "saturated_pct_air": 0.0,
+      "saturated_s": 0.0
+    },
+    "hover": {
+      "THR_MDL_FAC": 0.0,
+      "MPC_THR_HOVER_param": 0.5,
+      "hte_median": 0.614,
+      "hte_range": [
+        0.61,
+        0.631
+      ],
+      "thrust_sp_hover_mean": 0.615,
+      "tw_linear_model": 1.63,
+      "payload_whatif_pct": {
+        "70%": 14.0,
+        "80%": 30.0
+      }
+    },
+    "ekf": {
+      "primary_ekf_instance": 0,
+      "ekf_switches_in_log": 0,
+      "max_vel_test_ratio": null,
+      "n_vel_test_ratio_fail": null,
+      "max_pos_test_ratio": null,
+      "n_pos_test_ratio_fail": null,
+      "max_hgt_test_ratio": 0.012,
+      "n_hgt_test_ratio_fail": 0,
+      "max_hdg_test_ratio": 0.066,
+      "n_hdg_test_ratio_fail": 0,
+      "filter_fault_flags": [
+        0
+      ],
+      "gps_check_fail_flags_air": [
+        0
+      ],
+      "rejections_or_faults_in_air": [],
+      "dead_reckoning_in_air": true,
+      "gps_fused_in_air": false,
+      "EKF2_HGT_REF": 1,
+      "height_change_takeoff_to_end_m": {
+        "ekf": -0.46,
+        "baro": -0.11
+      },
+      "gps": "no GPS data in this log (vehicle_gps_position not logged: GPS not detected)"
+    }
+  },
+  "log_71": {
+    "file": "log_71_2026-12-1-16-07-16.ulg",
+    "summary": {
+      "airborne_s": 66.9,
+      "takeoff_to_landing_s": 66.9,
+      "n_takeoffs": 1,
+      "false_takeoff_detections": [
+        [
+          4.2,
+          5.4
+        ]
+      ],
+      "land_detector_lead_s": 2.5,
+      "modes": {
+        "Position": 80.0,
+        "Stabilized": 1.5
+      },
+      "max_alt_m": 2.5,
+      "horiz_path_m": 3.4,
+      "max_horiz_from_takeoff_m": 0.4,
+      "vert_path_m": 7.6,
+      "ended_by": "kill switch at t=76.5s, 0.1 m above the final resting point, descending at 0.1 m/s",
+      "kill_height_m": 0.1,
+      "messages": {
+        "[commander] Switching to Offboard is currently not available": {
+          "level": "WARNING",
+          "first_t": 3.6,
+          "count": 2
+        },
+        "[health_and_arming_checks] Preflight Fail: Avionics Power low:   4.70 Volt": {
+          "level": "WARNING",
+          "first_t": 54.5,
+          "count": 1
+        },
+        "[commander] Kill engaged": {
+          "level": "WARNING",
+          "first_t": 76.5,
+          "count": 1
+        },
+        "[health_and_arming_checks] Preflight Fail: Flight termination active": {
+          "level": "WARNING",
+          "first_t": 76.6,
+          "count": 2
+        },
+        "[health_and_arming_checks] Preflight Fail: Kill switch engaged": {
+          "level": "WARNING",
+          "first_t": 81.5,
+          "count": 1
+        }
+      },
+      "info_events": [
+        [
+          -0.0,
+          "[commander] Armed by Stick gesture"
+        ],
+        [
+          4.2,
+          "[commander] Takeoff detected"
+        ],
+        [
+          5.4,
+          "[commander] Landing detected"
+        ],
+        [
+          7.0,
+          "[commander] Takeoff detected"
+        ],
+        [
+          81.5,
+          "[commander] Disarmed by kill-switch"
+        ]
+      ],
+      "is_flight": true
+    },
+    "failsafes": [],
+    "attitude": {
+      "rms_roll_deg": 0.41,
+      "rms_pitch_deg": 0.53,
+      "rms_yaw_deg": 1.49,
+      "max_abs_roll_deg": 2.34,
+      "max_abs_pitch_deg": 6.72,
+      "max_abs_yaw_deg": 8.88,
+      "log_rate_hz": 20.0
+    },
+    "vibration": {
+      "imu0_vib_median_air": 4.78,
+      "imu0_vib_median_hover": 4.84,
+      "imu0_vib_max_air": 5.68,
+      "imu0_vib_max_log": 5.68,
+      "imu0_vib_max_log_t": 18.7,
+      "imu0_clipping_xyz": [
+        0,
+        0,
+        0
+      ],
+      "imu0_rate_hz": 1.0,
+      "imu1_vib_median_air": 5.17,
+      "imu1_vib_median_hover": 5.21,
+      "imu1_vib_max_air": 6.23,
+      "imu1_vib_max_log": 6.23,
+      "imu1_vib_max_log_t": 18.7,
+      "imu1_clipping_xyz": [
+        0,
+        0,
+        0
+      ],
+      "imu1_rate_hz": 1.0,
+      "imu0_band_hover": "green",
+      "imu0_band_air_max": "orange",
+      "imu1_band_hover": "orange",
+      "imu1_band_air_max": "orange",
+      "accel_log_rate_hz": 198.0,
+      "accel_x_hp_rms_hover": 1.59,
+      "accel_x_p2p_hover": 7.66,
+      "accel_y_hp_rms_hover": 2.3,
+      "accel_y_p2p_hover": 11.27,
+      "accel_z_hp_rms_hover": 1.46,
+      "accel_z_p2p_hover": 7.47,
+      "fft_window_s": [
+        14.3,
+        62.3
+      ],
+      "fft_peaks_hz": {
+        "x": [
+          75.8,
+          46.4,
+          31.7
+        ],
+        "y": [
+          75.8,
+          51.8,
+          42.5
+        ],
+        "z": [
+          76.6,
+          51.8,
+          31.7
+        ]
+      },
+      "nyquist_hz": 99.0
+    },
+    "battery": {
+      "cells": 3,
+      "v_rest": 12.3,
+      "v_min_air": 10.66,
+      "current_at_v_min": 15.9,
+      "sag_v": 1.63,
+      "v_end": 11.91,
+      "i_mean_air": 16.7,
+      "i_max_air": 22.3,
+      "per_cell_measured": false,
+      "min_avg_cell_v": 3.55,
+      "rest_avg_cell_v": 4.1,
+      "mah_used": 319.0,
+      "mah_counter_start": 5.0,
+      "px4_remaining_start_end_pct": [
+        100.0,
+        87.0
+      ],
+      "worst_warning": "none",
+      "min_5v_rail": 4.73
+    },
+    "motors": {
+      "layout": [
+        {
+          "motor": 1,
+          "pos": "front-right",
+          "px": 1.0,
+          "py": 1.0,
+          "spin": "CCW"
+        },
+        {
+          "motor": 2,
+          "pos": "rear-left",
+          "px": -1.0,
+          "py": -1.0,
+          "spin": "CCW"
+        },
+        {
+          "motor": 3,
+          "pos": "front-left",
+          "px": 1.0,
+          "py": -1.0,
+          "spin": "CW"
+        },
+        {
+          "motor": 4,
+          "pos": "rear-right",
+          "px": -1.0,
+          "py": 1.0,
+          "spin": "CW"
+        }
+      ],
+      "hover_samples": 520,
+      "hover_mean_cmd": [
+        0.555,
+        0.586,
+        0.571,
+        0.591
+      ],
+      "hover_dev_pct": [
+        -3.5,
+        1.7,
+        -0.9,
+        2.7
+      ],
+      "hover_mean_pwm_us": [
+        1578.0,
+        1599.0,
+        1589.0,
+        1603.0
+      ],
+      "flagged_motors": [],
+      "front_minus_rear": -0.025,
+      "right_minus_left": -0.005,
+      "ccw_minus_cw": -0.01,
+      "saturated_pct_air": 0.0,
+      "saturated_s": 0.0
+    },
+    "hover": {
+      "THR_MDL_FAC": 0.0,
+      "MPC_THR_HOVER_param": 0.5,
+      "hte_median": 0.574,
+      "hte_range": [
+        0.571,
+        0.579
+      ],
+      "thrust_sp_hover_mean": 0.576,
+      "tw_linear_model": 1.74,
+      "payload_whatif_pct": {
+        "70%": 22.0,
+        "80%": 39.0
+      }
+    },
+    "ekf": {
+      "primary_ekf_instance": 1,
+      "ekf_switches_in_log": 0,
+      "max_vel_test_ratio": 0.147,
+      "n_vel_test_ratio_fail": 0,
+      "max_pos_test_ratio": 0.074,
+      "n_pos_test_ratio_fail": 0,
+      "max_hgt_test_ratio": 0.046,
+      "n_hgt_test_ratio_fail": 0,
+      "max_hdg_test_ratio": 0.066,
+      "n_hdg_test_ratio_fail": 0,
+      "filter_fault_flags": [
+        0
+      ],
+      "gps_check_fail_flags_air": [
+        0
+      ],
+      "rejections_or_faults_in_air": [],
+      "dead_reckoning_in_air": false,
+      "gps_fused_in_air": true,
+      "EKF2_HGT_REF": 1,
+      "height_change_takeoff_to_end_m": {
+        "ekf": -2.91,
+        "baro": -0.79,
+        "gps": -2.98
+      },
+      "gps": {
+        "worst_fix_in_air": "3D",
+        "min_sats": 21,
+        "max_sats": 26,
+        "max_eph_m": 0.27,
+        "max_epv_m": 0.42,
+        "max_hdop": 0.8,
+        "max_jamming": 24
+      }
+    }
+  },
+  "log_73": {
+    "file": "log_73_2026-12-1-16-29-50.ulg",
+    "summary": {
+      "airborne_s": 30.8,
+      "takeoff_to_landing_s": 30.8,
+      "n_takeoffs": 1,
+      "false_takeoff_detections": [],
+      "land_detector_lead_s": 3.6,
+      "modes": {
+        "Position": 15.0,
+        "Hold": 5.0,
+        "Return (RTL)": 21.0
+      },
+      "max_alt_m": 5.6,
+      "horiz_path_m": 3.7,
+      "max_horiz_from_takeoff_m": 0.2,
+      "vert_path_m": 16.5,
+      "ended_by": "landing detected, then disarmed",
+      "messages": {
+        "[failsafe] Failsafe activated: entering Hold for 5 seconds": {
+          "level": "WARNING",
+          "first_t": 15.0,
+          "count": 1
+        },
+        "[failsafe] Failsafe activated": {
+          "level": "WARNING",
+          "first_t": 20.0,
+          "count": 1
+        }
+      },
+      "info_events": [
+        [
+          -0.0,
+          "[commander] Armed by Stick gesture"
+        ],
+        [
+          4.6,
+          "[commander] Takeoff detected"
+        ],
+        [
+          20.0,
+          "[navigator] RTL: start return at 349 m (6 m above destination)"
+        ],
+        [
+          20.2,
+          "[navigator] RTL: land at destination"
+        ],
+        [
+          39.0,
+          "[commander] Landing detected"
+        ],
+        [
+          41.0,
+          "[commander] Disarmed by landing"
+        ]
+      ],
+      "is_flight": true
+    },
+    "failsafes": [
+      {
+        "flag": "manual_control_signal_lost",
+        "t": 15.0,
+        "value": 1,
+        "throttle_pwm_after": 901,
+        "RC_FAILS_THR": 950,
+        "receiver_frames_still_arriving": true
+      }
+    ],
+    "attitude": {
+      "rms_roll_deg": 0.35,
+      "rms_pitch_deg": 0.31,
+      "rms_yaw_deg": 1.45,
+      "max_abs_roll_deg": 2.27,
+      "max_abs_pitch_deg": 1.91,
+      "max_abs_yaw_deg": 4.16,
+      "log_rate_hz": 20.0
+    },
+    "vibration": {
+      "imu0_vib_median_air": 4.77,
+      "imu0_vib_median_hover": 3.93,
+      "imu0_vib_max_air": 5.77,
+      "imu0_vib_max_log": 5.77,
+      "imu0_vib_max_log_t": 36.7,
+      "imu0_clipping_xyz": [
+        0,
+        0,
+        0
+      ],
+      "imu0_rate_hz": 1.0,
+      "imu1_vib_median_air": 5.14,
+      "imu1_vib_median_hover": 4.39,
+      "imu1_vib_max_air": 6.06,
+      "imu1_vib_max_log": 6.06,
+      "imu1_vib_max_log_t": 36.7,
+      "imu1_clipping_xyz": [
+        0,
+        0,
+        0
+      ],
+      "imu1_rate_hz": 1.0,
+      "imu0_band_hover": "green",
+      "imu0_band_air_max": "orange",
+      "imu1_band_hover": "green",
+      "imu1_band_air_max": "orange",
+      "accel_log_rate_hz": 222.0,
+      "accel_x_hp_rms_hover": 1.3,
+      "accel_x_p2p_hover": 6.57,
+      "accel_y_hp_rms_hover": 1.69,
+      "accel_y_p2p_hover": 8.92,
+      "accel_z_hp_rms_hover": 0.94,
+      "accel_z_p2p_hover": 4.52,
+      "fft_window_s": [
+        15.7,
+        20.6
+      ],
+      "fft_peaks_hz": {
+        "x": [
+          70.3,
+          79.0,
+          24.3
+        ],
+        "y": [
+          80.7,
+          23.4,
+          70.3
+        ],
+        "z": [
+          81.6,
+          47.7,
+          6.9
+        ]
+      },
+      "nyquist_hz": 111.0
+    },
+    "battery": {
+      "cells": 3,
+      "v_rest": 11.71,
+      "v_min_air": 10.16,
+      "current_at_v_min": 15.6,
+      "sag_v": 1.56,
+      "v_end": 11.55,
+      "i_mean_air": 16.6,
+      "i_max_air": 22.6,
+      "per_cell_measured": false,
+      "min_avg_cell_v": 3.39,
+      "rest_avg_cell_v": 3.9,
+      "mah_used": 155.0,
+      "mah_counter_start": 102.0,
+      "px4_remaining_start_end_pct": [
+        76.0,
+        73.0
+      ],
+      "worst_warning": "none",
+      "min_5v_rail": 4.85
+    },
+    "motors": {
+      "layout": [
+        {
+          "motor": 1,
+          "pos": "front-right",
+          "px": 1.0,
+          "py": 1.0,
+          "spin": "CCW"
+        },
+        {
+          "motor": 2,
+          "pos": "rear-left",
+          "px": -1.0,
+          "py": -1.0,
+          "spin": "CCW"
+        },
+        {
+          "motor": 3,
+          "pos": "front-left",
+          "px": 1.0,
+          "py": -1.0,
+          "spin": "CW"
+        },
+        {
+          "motor": 4,
+          "pos": "rear-right",
+          "px": -1.0,
+          "py": 1.0,
+          "spin": "CW"
+        }
+      ],
+      "hover_samples": 50,
+      "hover_mean_cmd": [
+        0.63,
+        0.645,
+        0.557,
+        0.552
+      ],
+      "hover_dev_pct": [
+        5.7,
+        8.3,
+        -6.6,
+        -7.4
+      ],
+      "hover_mean_pwm_us": [
+        1634.0,
+        1644.0,
+        1579.0,
+        1576.0
+      ],
+      "flagged_motors": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "front_minus_rear": -0.005,
+      "right_minus_left": -0.01,
+      "ccw_minus_cw": 0.083,
+      "saturated_pct_air": 0.3,
+      "saturated_s": 0.1
+    },
+    "hover": {
+      "THR_MDL_FAC": 0.0,
+      "MPC_THR_HOVER_param": 0.5,
+      "hte_median": 0.603,
+      "hte_range": [
+        0.601,
+        0.622
+      ],
+      "thrust_sp_hover_mean": 0.596,
+      "tw_linear_model": 1.66,
+      "payload_whatif_pct": {
+        "70%": 16.0,
+        "80%": 33.0
+      }
+    },
+    "ekf": {
+      "primary_ekf_instance": 0,
+      "ekf_switches_in_log": 0,
+      "max_vel_test_ratio": 0.175,
+      "n_vel_test_ratio_fail": 0,
+      "max_pos_test_ratio": 0.15,
+      "n_pos_test_ratio_fail": 0,
+      "max_hgt_test_ratio": 0.12,
+      "n_hgt_test_ratio_fail": 0,
+      "max_hdg_test_ratio": 0.086,
+      "n_hdg_test_ratio_fail": 0,
+      "filter_fault_flags": [
+        0
+      ],
+      "gps_check_fail_flags_air": [
+        0
+      ],
+      "rejections_or_faults_in_air": [],
+      "dead_reckoning_in_air": false,
+      "gps_fused_in_air": true,
+      "EKF2_HGT_REF": 1,
+      "height_change_takeoff_to_end_m": {
+        "ekf": -6.38,
+        "baro": -0.92,
+        "gps": -6.46
+      },
+      "gps": {
+        "worst_fix_in_air": "3D",
+        "min_sats": 21,
+        "max_sats": 25,
+        "max_eph_m": 0.25,
+        "max_epv_m": 0.38,
+        "max_hdop": 0.72,
+        "max_jamming": 23
+      }
+    }
+  },
+  "log_74": {
+    "file": "log_74_2026-12-1-16-31-04.ulg",
+    "summary": {
+      "airborne_s": 36.0,
+      "takeoff_to_landing_s": 36.0,
+      "n_takeoffs": 1,
+      "false_takeoff_detections": [],
+      "land_detector_lead_s": 6.9,
+      "modes": {
+        "Stabilized": 2.9,
+        "Position": 26.3,
+        "Hold": 5.0,
+        "Return (RTL)": 12.3
+      },
+      "max_alt_m": 2.9,
+      "horiz_path_m": 3.7,
+      "max_horiz_from_takeoff_m": 1.0,
+      "vert_path_m": 8.8,
+      "ended_by": "landing detected, then disarmed",
+      "messages": {
+        "[failsafe] Failsafe activated: entering Hold for 5 seconds": {
+          "level": "WARNING",
+          "first_t": 29.2,
+          "count": 1
+        },
+        "[failsafe] Failsafe activated": {
+          "level": "WARNING",
+          "first_t": 34.2,
+          "count": 1
+        }
+      },
+      "info_events": [
+        [
+          -0.0,
+          "[commander] Armed by Stick gesture"
+        ],
+        [
+          1.6,
+          "[commander] Takeoff detected"
+        ],
+        [
+          34.2,
+          "[navigator] RTL: start return at 337 m (3 m above destination)"
+        ],
+        [
+          34.4,
+          "[navigator] RTL: land at destination"
+        ],
+        [
+          44.5,
+          "[commander] Landing detected"
+        ],
+        [
+          46.5,
+          "[commander] Disarmed by landing"
+        ]
+      ],
+      "is_flight": true
+    },
+    "failsafes": [
+      {
+        "flag": "manual_control_signal_lost",
+        "t": 29.2,
+        "value": 1,
+        "throttle_pwm_after": 901,
+        "RC_FAILS_THR": 950,
+        "receiver_frames_still_arriving": true
+      }
+    ],
+    "attitude": {
+      "rms_roll_deg": 0.47,
+      "rms_pitch_deg": 0.72,
+      "rms_yaw_deg": 0.92,
+      "max_abs_roll_deg": 2.88,
+      "max_abs_pitch_deg": 5.73,
+      "max_abs_yaw_deg": 3.38,
+      "log_rate_hz": 20.0
+    },
+    "vibration": {
+      "imu0_vib_median_air": 4.51,
+      "imu0_vib_median_hover": 4.48,
+      "imu0_vib_max_air": 5.49,
+      "imu0_vib_max_log": 5.49,
+      "imu0_vib_max_log_t": 31.7,
+      "imu0_clipping_xyz": [
+        0,
+        0,
+        0
+      ],
+      "imu0_rate_hz": 1.0,
+      "imu1_vib_median_air": 4.84,
+      "imu1_vib_median_hover": 4.84,
+      "imu1_vib_max_air": 5.84,
+      "imu1_vib_max_log": 5.84,
+      "imu1_vib_max_log_t": 31.7,
+      "imu1_clipping_xyz": [
+        0,
+        0,
+        0
+      ],
+      "imu1_rate_hz": 1.0,
+      "imu0_band_hover": "green",
+      "imu0_band_air_max": "orange",
+      "imu1_band_hover": "green",
+      "imu1_band_air_max": "orange",
+      "accel_log_rate_hz": 222.0,
+      "accel_x_hp_rms_hover": 1.46,
+      "accel_x_p2p_hover": 7.03,
+      "accel_y_hp_rms_hover": 1.97,
+      "accel_y_p2p_hover": 10.09,
+      "accel_z_hp_rms_hover": 1.03,
+      "accel_z_p2p_hover": 5.41,
+      "fft_window_s": [
+        11.7,
+        34.8
+      ],
+      "fft_peaks_hz": {
+        "x": [
+          75.5,
+          16.5,
+          26.9
+        ],
+        "y": [
+          77.2,
+          58.1,
+          15.6
+        ],
+        "z": [
+          76.4,
+          56.4,
+          21.7
+        ]
+      },
+      "nyquist_hz": 111.0
+    },
+    "battery": {
+      "cells": 3,
+      "v_rest": 11.67,
+      "v_min_air": 10.02,
+      "current_at_v_min": 17.2,
+      "sag_v": 1.65,
+      "v_end": 11.43,
+      "i_mean_air": 16.9,
+      "i_max_air": 21.8,
+      "per_cell_measured": false,
+      "min_avg_cell_v": 3.34,
+      "rest_avg_cell_v": 3.89,
+      "mah_used": 190.0,
+      "mah_counter_start": 258.0,
+      "px4_remaining_start_end_pct": [
+        72.0,
+        66.0
+      ],
+      "worst_warning": "none",
+      "min_5v_rail": 4.86
+    },
+    "motors": {
+      "layout": [
+        {
+          "motor": 1,
+          "pos": "front-right",
+          "px": 1.0,
+          "py": 1.0,
+          "spin": "CCW"
+        },
+        {
+          "motor": 2,
+          "pos": "rear-left",
+          "px": -1.0,
+          "py": -1.0,
+          "spin": "CCW"
+        },
+        {
+          "motor": 3,
+          "pos": "front-left",
+          "px": 1.0,
+          "py": -1.0,
+          "spin": "CW"
+        },
+        {
+          "motor": 4,
+          "pos": "rear-right",
+          "px": -1.0,
+          "py": 1.0,
+          "spin": "CW"
+        }
+      ],
+      "hover_samples": 238,
+      "hover_mean_cmd": [
+        0.6,
+        0.62,
+        0.604,
+        0.615
+      ],
+      "hover_dev_pct": [
+        -1.5,
+        1.7,
+        -1.0,
+        0.9
+      ],
+      "hover_mean_pwm_us": [
+        1610.0,
+        1624.0,
+        1613.0,
+        1621.0
+      ],
+      "flagged_motors": [],
+      "front_minus_rear": -0.015,
+      "right_minus_left": -0.004,
+      "ccw_minus_cw": 0.001,
+      "saturated_pct_air": 0.0,
+      "saturated_s": 0.0
+    },
+    "hover": {
+      "THR_MDL_FAC": 0.0,
+      "MPC_THR_HOVER_param": 0.5,
+      "hte_median": 0.609,
+      "hte_range": [
+        0.605,
+        0.618
+      ],
+      "thrust_sp_hover_mean": 0.609,
+      "tw_linear_model": 1.64,
+      "payload_whatif_pct": {
+        "70%": 15.0,
+        "80%": 31.0
+      }
+    },
+    "ekf": {
+      "primary_ekf_instance": 0,
+      "ekf_switches_in_log": 0,
+      "max_vel_test_ratio": 0.129,
+      "n_vel_test_ratio_fail": 0,
+      "max_pos_test_ratio": 0.037,
+      "n_pos_test_ratio_fail": 0,
+      "max_hgt_test_ratio": 0.041,
+      "n_hgt_test_ratio_fail": 0,
+      "max_hdg_test_ratio": 0.072,
+      "n_hdg_test_ratio_fail": 0,
+      "filter_fault_flags": [
+        0
+      ],
+      "gps_check_fail_flags_air": [
+        0
+      ],
+      "rejections_or_faults_in_air": [],
+      "dead_reckoning_in_air": false,
+      "gps_fused_in_air": true,
+      "EKF2_HGT_REF": 1,
+      "height_change_takeoff_to_end_m": {
+        "ekf": -2.96,
+        "baro": -0.45,
+        "gps": -2.76
+      },
+      "gps": {
+        "worst_fix_in_air": "3D",
+        "min_sats": 20,
+        "max_sats": 26,
+        "max_eph_m": 0.22,
+        "max_epv_m": 0.35,
+        "max_hdop": 0.71,
+        "max_jamming": 23
+      }
+    }
+  },
+  "log_82": {
+    "file": "log_82_2026-12-3-17-36-18.ulg",
+    "summary": {
+      "airborne_s": 81.0,
+      "takeoff_to_landing_s": 81.0,
+      "n_takeoffs": 1,
+      "false_takeoff_detections": [],
+      "land_detector_lead_s": 4.8,
+      "modes": {
+        "Stabilized": 6.2,
+        "Offboard": 17.7,
+        "Position": 68.2
+      },
+      "max_alt_m": 38.7,
+      "horiz_path_m": 7.4,
+      "max_horiz_from_takeoff_m": 1.2,
+      "vert_path_m": 75.5,
+      "ended_by": "landing detected, then disarmed",
+      "messages": {},
+      "info_events": [
+        [
+          4.2,
+          "[commander] Takeoff detected"
+        ],
+        [
+          30.5,
+          "[commander] Pilot took over using sticks"
+        ],
+        [
+          90.0,
+          "[commander] Landing detected"
+        ],
+        [
+          92.0,
+          "[commander] Disarmed by landing"
+        ]
+      ],
+      "is_flight": true
+    },
+    "failsafes": [
+      {
+        "flag": "local_position_invalid",
+        "t": 92.3,
+        "value": 1
+      },
+      {
+        "flag": "global_position_invalid",
+        "t": 92.5,
+        "value": 1
+      },
+      {
+        "flag": "offboard_control_signal_lost",
+        "t": 92.3,
+        "value": 1
+      }
+    ],
+    "attitude": {
+      "rms_roll_deg": 0.75,
+      "rms_pitch_deg": 0.78,
+      "rms_yaw_deg": 0.9,
+      "max_abs_roll_deg": 5.51,
+      "max_abs_pitch_deg": 6.6,
+      "max_abs_yaw_deg": 4.19,
+      "log_rate_hz": 20.0
+    },
+    "vibration": {
+      "imu0_vib_median_air": 5.55,
+      "imu0_vib_median_hover": 4.88,
+      "imu0_vib_max_air": 8.92,
+      "imu0_vib_max_log": 8.92,
+      "imu0_vib_max_log_t": 38.1,
+      "imu0_clipping_xyz": [
+        0,
+        0,
+        0
+      ],
+      "imu0_rate_hz": 1.0,
+      "imu1_vib_median_air": 6.54,
+      "imu1_vib_median_hover": 5.5,
+      "imu1_vib_max_air": 10.23,
+      "imu1_vib_max_log": 10.23,
+      "imu1_vib_max_log_t": 38.1,
+      "imu1_clipping_xyz": [
+        0,
+        0,
+        0
+      ],
+      "imu1_rate_hz": 1.0,
+      "imu0_band_hover": "green",
+      "imu0_band_air_max": "orange",
+      "imu1_band_hover": "orange",
+      "imu1_band_air_max": "red",
+      "accel_log_rate_hz": 198.0,
+      "accel_x_hp_rms_hover": 1.81,
+      "accel_x_p2p_hover": 10.51,
+      "accel_y_hp_rms_hover": 2.41,
+      "accel_y_p2p_hover": 12.63,
+      "accel_z_hp_rms_hover": 1.95,
+      "accel_z_p2p_hover": 9.5,
+      "fft_window_s": [
+        11.1,
+        30.9
+      ],
+      "fft_peaks_hz": {
+        "x": [
+          82.7,
+          37.1,
+          71.1
+        ],
+        "y": [
+          78.9,
+          41.0,
+          66.5
+        ],
+        "z": [
+          81.2,
+          41.8,
+          70.4
+        ]
+      },
+      "nyquist_hz": 99.0
+    },
+    "battery": {
+      "cells": 3,
+      "v_rest": 12.1,
+      "v_min_air": 9.4,
+      "current_at_v_min": 51.3,
+      "sag_v": 2.69,
+      "v_end": 11.65,
+      "i_mean_air": 20.0,
+      "i_max_air": 54.5,
+      "per_cell_measured": false,
+      "min_avg_cell_v": 3.13,
+      "rest_avg_cell_v": 4.03,
+      "mah_used": 469.0,
+      "mah_counter_start": 145.0,
+      "px4_remaining_start_end_pct": [
+        94.0,
+        75.0
+      ],
+      "worst_warning": "none",
+      "min_5v_rail": 4.7
+    },
+    "motors": {
+      "layout": [
+        {
+          "motor": 1,
+          "pos": "front-right",
+          "px": 1.0,
+          "py": 1.0,
+          "spin": "CCW"
+        },
+        {
+          "motor": 2,
+          "pos": "rear-left",
+          "px": -1.0,
+          "py": -1.0,
+          "spin": "CCW"
+        },
+        {
+          "motor": 3,
+          "pos": "front-left",
+          "px": 1.0,
+          "py": -1.0,
+          "spin": "CW"
+        },
+        {
+          "motor": 4,
+          "pos": "rear-right",
+          "px": -1.0,
+          "py": 1.0,
+          "spin": "CW"
+        }
+      ],
+      "hover_samples": 261,
+      "hover_mean_cmd": [
+        0.63,
+        0.616,
+        0.6,
+        0.657
+      ],
+      "hover_dev_pct": [
+        0.7,
+        -1.5,
+        -4.2,
+        5.0
+      ],
+      "hover_mean_pwm_us": [
+        1631.0,
+        1621.0,
+        1610.0,
+        1650.0
+      ],
+      "flagged_motors": [
+        4
+      ],
+      "front_minus_rear": -0.022,
+      "right_minus_left": 0.036,
+      "ccw_minus_cw": -0.005,
+      "saturated_pct_air": 1.2,
+      "saturated_s": 1.0
+    },
+    "hover": {
+      "THR_MDL_FAC": 0.0,
+      "MPC_THR_HOVER_param": 0.5,
+      "hte_median": 0.628,
+      "hte_range": [
+        0.622,
+        0.659
+      ],
+      "thrust_sp_hover_mean": 0.626,
+      "tw_linear_model": 1.59,
+      "payload_whatif_pct": {
+        "70%": 11.0,
+        "80%": 27.0
+      },
+      "full_throttle_mean_cmd": 0.96,
+      "full_throttle_max_up_accel": 5.08,
+      "tw_measured_peak": 1.52,
+      "climb_speed_during_full_throttle": [
+        3.5,
+        6.4
+      ],
+      "full_throttle_window_s": [
+        40.8,
+        41.8
+      ],
+      "full_throttle_mean_up_accel": 3.38,
+      "tw_measured_lower_bound": 1.34,
+      "voltage_during_full_throttle": 9.91
+    },
+    "ekf": {
+      "primary_ekf_instance": 1,
+      "ekf_switches_in_log": 0,
+      "max_vel_test_ratio": 0.215,
+      "n_vel_test_ratio_fail": 0,
+      "max_pos_test_ratio": 0.046,
+      "n_pos_test_ratio_fail": 0,
+      "max_hgt_test_ratio": 0.078,
+      "n_hgt_test_ratio_fail": 0,
+      "max_hdg_test_ratio": 0.11,
+      "n_hdg_test_ratio_fail": 0,
+      "filter_fault_flags": [
+        0
+      ],
+      "gps_check_fail_flags_air": [
+        0
+      ],
+      "rejections_or_faults_in_air": [],
+      "dead_reckoning_in_air": false,
+      "gps_fused_in_air": true,
+      "EKF2_HGT_REF": 0,
+      "height_change_takeoff_to_end_m": {
+        "ekf": 1.53,
+        "baro": -1.41,
+        "gps": 0.94
+      },
+      "gps": {
+        "worst_fix_in_air": "3D",
+        "min_sats": 19,
+        "max_sats": 25,
+        "max_eph_m": 0.35,
+        "max_epv_m": 0.5,
+        "max_hdop": 0.79,
+        "max_jamming": 169
+      }
+    }
+  }
+}
