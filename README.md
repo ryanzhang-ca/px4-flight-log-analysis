@@ -51,8 +51,8 @@ So the tool takes lift-off as the first moment the altitude is **0.3 m above** w
 |---|---|---|---|---|---|---|
 | 64 | 28.2 | Stabilized (44.6) | 5.4 | n/a (no GPS) | 11.0 | **Kill switch 1.4 m up, descending at 1.7 m/s** |
 | 71 | 66.9 | Position (80.0), Stabilized (1.5) | 2.5 | 0.4 | 7.6 | Kill switch on the ground (0.1 m) |
-| 73 | 30.8 | Position (15.0), **Hold (5.0), Return (21.0)** | 5.6 | 0.2 | 16.5 | RC-loss failsafe → RTL → auto-landed |
-| 74 | 36.0 | Stabilized (2.9), Position (26.3), **Hold (5.0), Return (12.3)** | 2.9 | 1.0 | 8.8 | RC-loss failsafe → RTL → auto-landed |
+| 73 | 30.8 | Position (15.0), **Hold (5.0), Return (21.0)** | 5.6 | 0.2 | 16.5 | Failsafe test: transmitter off → RTL → auto-landed |
+| 74 | 36.0 | Stabilized (2.9), Position (26.3), **Hold (5.0), Return (12.3)** | 2.9 | 1.0 | 8.8 | Failsafe test: transmitter off → RTL → auto-landed |
 | 82 | 81.0 | Stabilized (6.2), Offboard (17.7), Position (68.2) | 38.7 | 1.2 | 75.5 | Landed normally after a manual stick takeover |
 
 Total time in the air: 242.9 s.
@@ -64,7 +64,7 @@ Max altitude in logs 71/73/74 comes from a GPS-referenced height estimate that d
 **Warnings and errors logged** (text messages plus PX4 failsafe flags):
 - **64:** "Low battery" at t=11.6 s, 0.2 s after lift-off, then "Emergency battery level" at 15.2 s. "Switching to Position is currently not available" (no GPS in this log). "Kill engaged" at 39.6 s while still airborne.
 - **71:** "Switching to Offboard is currently not available" (x2). "Avionics Power low: 4.70 Volt" at 54.5 s. Kill switch used on the ground at 76.5 s.
-- **73 and 74:** `manual_control_signal_lost` at t=15.0 s and t=29.2 s → "Failsafe activated: entering Hold for 5 seconds" → Return. In both, the throttle channel dropped to **901 µs**, below PX4's `RC_FAILS_THR` of 950 µs, while receiver frames kept arriving.
+- **73 and 74 (planned tests):** I switched the transmitter off in flight, on purpose, to test the failsafe. PX4 set `manual_control_signal_lost` at t=15.0 s and t=29.2 s → "Failsafe activated: entering Hold for 5 seconds" → Return. My receiver keeps sending frames after it loses the transmitter, but puts the throttle channel at a preset **901 µs**. PX4's `RC_FAILS_THR` is 950 µs, so it reads anything lower as "signal lost".
 - **82:** no warnings. Position-invalid and offboard-lost flags turned on at t=92.3 s, after the drone had already landed and disarmed (91.97 s), in the last second of the log.
 
 ![log 73 overview](plots/log_73_overview.png)
@@ -235,7 +235,7 @@ On Dec 1 the EKF used GPS as its height reference. GPS altitude wandered 2.8–6
 
 ## What I found (short version)
 
-1. **The RC link is the main reliability problem.** 2 of 5 flights ended in an RC-loss failsafe. Both times, the throttle channel dropped to 901 µs (below `RC_FAILS_THR` = 950) while receiver frames kept arriving. That is how a PPM receiver signals lost link, though a transmitter throttle-cut would look the same. The failsafe worked as designed both times: Hold 5 s → RTL → auto-land, never straying more than 0.2 m and 1.0 m from takeoff.
+1. **The RC-loss failsafe works.** I tested it twice by switching the transmitter off in flight (logs 73 and 74). Both times PX4 held for 5 s, returned and landed by itself, never straying more than 0.2 m and 1.0 m from takeoff. (An earlier version of this README called these a radio-link problem. That was wrong: they were planned tests.)
 2. **GPS-referenced height drifted up to 6.4 m.** The barometer drifted under 1 m on the same flights.
 3. **Battery-estimate setup caused a false "emergency" failsafe** in log 64. After it, I cut the motors at 1.4 m while descending. That is why the drop shows 14 accelerometer clipping events.
 4. **Vibration is borderline:** right at PX4 Flight Review's green/orange line, with a repeatable 70–83 Hz peak.
@@ -245,11 +245,7 @@ On Dec 1 the EKF used GPS as its height reference. GPS altitude wandered 2.8–6
 
 ## What I'd change on the drone
 
-1. **RC link:**
-   - Range-test the receiver.
-   - Move its antennas away from the ESCs and battery leads.
-   - Check whether the 901 µs value comes from the receiver failsafe or a transmitter throttle-cut.
-   - Move from PPM to a digital link that reports link quality. `input_rc` RSSI sits at a constant 40–41 here, so PX4 can't see the link getting weak before it drops.
+1. **RC link:** the failsafe works, but there is no early warning. `input_rc` RSSI sits at a constant 40–41, so PX4 can't see the link getting weak before it drops. Do a range test before flying further out, or move to a digital link that reports link quality.
 2. **Height estimation:**
    - Keep `EKF2_HGT_REF` = 0 (baro).
    - Add a downward rangefinder so the last few metres of an auto-landing don't depend on baro or GPS height.
