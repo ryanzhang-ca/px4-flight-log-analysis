@@ -134,6 +134,7 @@ What this shows:
   - The resting voltage was 11.66 V, the same as log 74 (11.67 V), where PX4 reported 66–78% remaining and gave no warning.
   - The warning fired 0.2 s after lift-off. As current rose from 12 to 24.7 A, PX4's "remaining" estimate fell from 52% to 25% (`BAT_LOW_THR`) in 1.4 s. A real battery can't lose a quarter of its charge that fast, so the estimate was reading sag as discharge.
   - Between logs 64 and 71, `BAT1_R_INTERNAL` was changed from -1 to 0.05 Ω. That tells PX4 how much sag to expect, and no battery warnings appeared after the change.
+  - **0.05 was the wrong value, though.** PX4 defines this parameter *per cell*, so 0.05 on a 3-cell pack means 0.15 Ω in total. At log 71's average 16.7 A that predicts 2.5 V of sag, but the pack only dropped about 0.9 V in that hover. Too high a value makes PX4 add back too much voltage and overestimate the charge that is left, which hides a low battery instead of a full one. The right order of size is a third of the pack's resistance.
 - `COM_LOW_BAT_ACT` is 0 (warn only), so PX4 kept flying on an "emergency" battery for 24 s until I hit the kill switch.
 - The 5 V rail that powers the flight controller dipped to 4.70–4.73 V in logs 71 and 82. In log 71, PX4 flagged it as "Avionics Power low".
 
@@ -251,7 +252,7 @@ On Dec 1 the EKF used GPS as its height reference. GPS altitude wandered 2.8–6
    - Add a downward rangefinder so the last few metres of an auto-landing don't depend on baro or GPS height.
    - Fly more logs to confirm the drift is fixed.
 3. **Battery failsafes:**
-   - Keep `BAT1_R_INTERNAL` set.
+   - Set `BAT1_R_INTERNAL` to the resistance of one cell, not of the whole pack.
    - Set `COM_LOW_BAT_ACT` to Return or Land instead of warn-only.
    - Use the kill switch only on the ground.
    - Check the power module's 5 V output or add a separate 5 V BEC, since the rail dropped to 4.70 V.
