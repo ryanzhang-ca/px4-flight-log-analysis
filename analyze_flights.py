@@ -167,6 +167,33 @@ def shade_air(ax, flight):
 # ---------------------------------------------------------------------------
 # 0. When was the drone flying?
 # ---------------------------------------------------------------------------
+def kill_intervals(ulog):
+    """(start, end) of every time the kill switch was on
+    (actuator_armed.manual_lockdown). A log can hold more than one: on the
+    bench I sometimes flip it on, off, and on again."""
+    aa = topic(ulog, "actuator_armed")
+    if aa is None:
+        return []
+    killed = (aa["manual_lockdown"] > 0) | (aa["lockdown"] > 0)
+    return [(float(a), float(b)) for a, b in contiguous_segments(seconds(ulog, aa["timestamp"]), killed)]
+
+
+def cut_out_kills(a, b, kills):
+    """Remove the killed stretches from the interval (a, b), because nothing can
+    fly while the motors are cut. Returns the pieces that are left, each as
+    (start, end, True if the kill switch is what ended it)."""
+    pieces = []
+    for k0, k1 in kills:
+        if k1 <= a or k0 >= b:
+            continue  # this kill is outside the interval
+        if k0 > a:
+            pieces.append((a, k0, True))
+        a = k1  # carry on from where the switch was released
+    if a < b:
+        pieces.append((a, b, False))
+    return pieces
+
+
 def flight_phases(ulog):
     """Use PX4's land detector (vehicle_land_detected.landed) to find the
     airborne intervals, then move each start to the real lift-off (altitude
@@ -176,14 +203,7 @@ def flight_phases(ulog):
     ld = topic(ulog, "vehicle_land_detected")
     t_ld = seconds(ulog, ld["timestamp"])
     landed = ld["landed"].astype(bool)
-
-    # Kill switch / lockdown time (actuator_armed.manual_lockdown = kill switch)
-    kill_t = None
-    aa = topic(ulog, "actuator_armed")
-    if aa is not None:
-        killed = (aa["manual_lockdown"] > 0) | (aa["lockdown"] > 0)
-        if killed.any():
-            kill_t = float(seconds(ulog, aa["timestamp"][killed])[0])
+    kills = kill_intervals(ulog)
 
     # Airborne segments = stretches where landed == False
     segs = []
@@ -191,11 +211,7 @@ def flight_phases(ulog):
         # the segment really ends at the next 'landed' sample
         nxt = t_ld[t_ld > b]
         end = float(nxt[0]) if len(nxt) else float(t_ld[-1])
-        if kill_t is not None and a < kill_t < end:
-            end = kill_t
-        if kill_t is not None and a >= kill_t:
-            continue
-        segs.append((float(a), end))
+        segs += cut_out_kills(float(a), end, kills)
 
     # Refine each start: first time the altitude rises LIFTOFF_M above the
     # height at which the land detector flipped (the drone was still on the
@@ -203,7 +219,8 @@ def flight_phases(ulog):
     lp = topic(ulog, "vehicle_local_position")
     t_lp = seconds(ulog, lp["timestamp"])
     refined, false_takeoffs, ld_starts = [], [], []
-    for a, b in segs:
+    kill_t = None  # the kill that ended the last flight, if one did
+    for a, b, killed in segs:
         z_ground = float(hold(t_lp, lp["z"], np.array([a]))[0])
         w = (t_lp >= a) & (t_lp <= b)
         up = np.where(z_ground - lp["z"][w] > LIFTOFF_M)[0]
@@ -212,6 +229,7 @@ def flight_phases(ulog):
             continue
         refined.append((float(t_lp[w][up[0]]), b))
         ld_starts.append(a)
+        kill_t = b if killed else None
 
     return {"air_segments": refined, "kill_t": kill_t, "false_takeoffs": false_takeoffs,
             "land_detector_takeoffs": ld_starts}
