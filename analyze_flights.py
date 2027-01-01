@@ -50,6 +50,12 @@ MIN_ALTITUDE_M = 1.0
 # first moment the altitude is this far above where the drone was sitting.
 LIFTOFF_M = 0.3
 
+# With the props off, the motors can run at 90 % command and draw almost nothing,
+# while the height estimate drifts far enough to look like a lift-off. A real
+# hover on this drone draws 14 A or more, so a "flight" that averages less than
+# this was a bench test.
+MIN_FLIGHT_CURRENT_A = 10.0
+
 # Ignore this many seconds right after takeoff and right before landing when
 # measuring "steady" flight, because takeoff and touchdown are messy transients.
 SETTLE_S = 2.0
@@ -215,9 +221,12 @@ def flight_phases(ulog):
 
     # Refine each start: first time the altitude rises LIFTOFF_M above the
     # height at which the land detector flipped (the drone was still on the
-    # ground then). A segment that never climbs that far is a false detection.
+    # ground then). A segment that never climbs that far is a false detection,
+    # and so is one where the battery current says the motors carried no load.
     lp = topic(ulog, "vehicle_local_position")
     t_lp = seconds(ulog, lp["timestamp"])
+    bat = topic(ulog, "battery_status")
+    t_bat = seconds(ulog, bat["timestamp"])
     refined, false_takeoffs, ld_starts = [], [], []
     kill_t = None  # the kill that ended the last flight, if one did
     for a, b, killed in segs:
@@ -227,7 +236,12 @@ def flight_phases(ulog):
         if len(up) == 0:
             false_takeoffs.append((round(a, 1), round(b, 1)))
             continue
-        refined.append((float(t_lp[w][up[0]]), b))
+        liftoff = float(t_lp[w][up[0]])
+        in_seg = (t_bat >= liftoff) & (t_bat <= b)
+        if not in_seg.any() or bat["current_a"][in_seg].mean() < MIN_FLIGHT_CURRENT_A:
+            false_takeoffs.append((round(a, 1), round(b, 1)))
+            continue
+        refined.append((liftoff, b))
         ld_starts.append(a)
         kill_t = b if killed else None
 
