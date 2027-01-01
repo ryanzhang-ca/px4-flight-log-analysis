@@ -21,8 +21,10 @@ Dependencies: pyulog, numpy, matplotlib  (pip install -r requirements.txt)
 
 import json
 import os
+import re
 import sys
 from glob import glob
+from multiprocessing import Pool, cpu_count
 
 import numpy as np
 import matplotlib
@@ -1167,6 +1169,12 @@ def analyze(path):
     return short, res
 
 
+def log_number(path):
+    """log_82_2026-12-3-17-36-18.ulg -> 82, so logs sort 9, 10, 100 and not 10, 100, 9."""
+    m = re.match(r"log_(\d+)", os.path.basename(path))
+    return int(m.group(1)) if m else 0
+
+
 def main(argv):
     # Windows consoles sometimes can't print characters like "²"; don't crash on that
     if hasattr(sys.stdout, "reconfigure"):
@@ -1177,11 +1185,13 @@ def main(argv):
     if not paths:
         print(__doc__)
         return 1
+    paths.sort(key=log_number)
+    # Each log is independent, so work on several at once (half the CPU cores)
     results = {}
-    for p in sorted(paths):
-        print(f"analysing {p}")
-        k, res = analyze(p)
-        results[k] = res
+    with Pool(min(len(paths), max(1, cpu_count() // 2))) as pool:
+        for k, res in pool.imap(analyze, paths):
+            print(f"analysed {k}")
+            results[k] = res
     comparison_plots(results)
     print()
     print(write_report(results))
