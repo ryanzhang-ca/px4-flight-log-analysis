@@ -387,8 +387,9 @@ def summary(ulog, flight, name):
                           if m.log_level_str() == "INFO" and any(k in m.message for k in
                           ("Takeoff", "Landing", "RTL", "took over", "Disarmed", "Armed"))]
 
-    # Ground-test check
-    out["is_flight"] = bool(out["airborne_s"] >= MIN_AIRBORNE_S and (out["max_alt_m"] or 0) >= MIN_ALTITUDE_M)
+    # Ground-test check (on the exact height, not the rounded one: log 46 reached 0.99 m)
+    max_alt = alt[air].max() if air.any() else 0.0
+    out["is_flight"] = bool(out["airborne_s"] >= MIN_AIRBORNE_S and max_alt >= MIN_ALTITUDE_M)
     return out
 
 
