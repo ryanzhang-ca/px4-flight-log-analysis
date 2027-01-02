@@ -58,6 +58,10 @@ LIFTOFF_M = 0.3
 # this was a bench test.
 MIN_FLIGHT_CURRENT_A = 10.0
 
+# In a normal flight the drone stays within about 10 degrees of the attitude the
+# controller asks for. Past this many degrees it is tumbling, not flying.
+LOST_CONTROL_DEG = 30.0
+
 # Ignore this many seconds right after takeoff and right before landing when
 # measuring "steady" flight, because takeoff and touchdown are messy transients.
 SETTLE_S = 2.0
@@ -126,6 +130,12 @@ def quat_to_euler_deg(w, x, y, z):
     pitch = np.arcsin(np.clip(2 * (w * y - z * x), -1, 1))
     yaw = np.arctan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z))
     return np.degrees(roll), np.degrees(pitch), np.degrees(yaw)
+
+
+def thrust_direction(w, x, y, z):
+    """Quaternion -> unit vector along the drone's own z axis, seen from the
+    ground. The props push along this axis, so it is where the thrust points."""
+    return np.vstack([2 * (x * z + w * y), 2 * (y * z - w * x), 1 - 2 * (x * x + y * y)])
 
 
 def wrap180(angle_deg):
@@ -202,12 +212,28 @@ def cut_out_kills(a, b, kills):
     return pieces
 
 
+def pointing_error(ulog):
+    """Angle in degrees between where the controller wants the thrust to point
+    and where it really points. Yaw is left out on purpose: turning on the spot
+    doesn't make a drone fall. Returns (times, angles)."""
+    att = topic(ulog, "vehicle_attitude")
+    sp = topic(ulog, "vehicle_attitude_setpoint")
+    t = seconds(ulog, att["timestamp"])
+    t_sp = seconds(ulog, sp["timestamp"])
+    actual = thrust_direction(*(att[f"q[{i}]"] for i in range(4)))
+    wanted = thrust_direction(*(hold(t_sp, sp[f"q_d[{i}]"], t) for i in range(4)))
+    # the dot product of two unit vectors is the cosine of the angle between them
+    cos_angle = np.clip((actual * wanted).sum(axis=0), -1, 1)
+    return t, np.degrees(np.arccos(cos_angle))
+
+
 def flight_phases(ulog):
     """Use PX4's land detector (vehicle_land_detected.landed) to find the
     airborne intervals, then move each start to the real lift-off (altitude
     LIFTOFF_M above the ground level). If the kill switch was hit, the flight
     ends there, because the motors stop at that moment even if the land
-    detector is late."""
+    detector is late. If the drone lost control, the flight ends there too:
+    during a tumble, numbers like "max altitude" stop meaning anything."""
     ld = topic(ulog, "vehicle_land_detected")
     t_ld = seconds(ulog, ld["timestamp"])
     landed = ld["landed"].astype(bool)
@@ -229,8 +255,10 @@ def flight_phases(ulog):
     t_lp = seconds(ulog, lp["timestamp"])
     bat = topic(ulog, "battery_status")
     t_bat = seconds(ulog, bat["timestamp"])
+    t_err, err = pointing_error(ulog)
     refined, false_takeoffs, ld_starts = [], [], []
     kill_t = None  # the kill that ended the last flight, if one did
+    lost_t = None  # when the last flight lost control, if it did
     for a, b, killed in segs:
         z_ground = float(hold(t_lp, lp["z"], np.array([a]))[0])
         w = (t_lp >= a) & (t_lp <= b)
@@ -243,12 +271,16 @@ def flight_phases(ulog):
         if not in_seg.any() or bat["current_a"][in_seg].mean() < MIN_FLIGHT_CURRENT_A:
             false_takeoffs.append((round(a, 1), round(b, 1)))
             continue
+        tumbling = (t_err >= liftoff) & (t_err <= b) & (err > LOST_CONTROL_DEG)
+        lost_t = float(t_err[tumbling][0]) if tumbling.any() else None
+        if lost_t is not None:
+            b, killed = lost_t, False
         refined.append((liftoff, b))
         ld_starts.append(a)
         kill_t = b if killed else None
 
-    return {"air_segments": refined, "kill_t": kill_t, "false_takeoffs": false_takeoffs,
-            "land_detector_takeoffs": ld_starts}
+    return {"air_segments": refined, "kill_t": kill_t, "lost_t": lost_t, "false_takeoffs": false_takeoffs,
+            "land_detector_takeoffs": ld_starts, "landed_at_end": bool(landed[-1])}
 
 
 def in_air(flight, t, settle=0.0):
@@ -316,7 +348,16 @@ def summary(ulog, flight, name):
         out["distance_note"] = "no valid horizontal position (no GPS), so horizontal distance is not reported"
 
     # --- how the flight ended ---
-    if flight["kill_t"] is not None:
+    if flight["lost_t"] is not None:
+        lt = flight["lost_t"]
+        h_lost = float(z_ref - hold(t_lp, z, np.array([lt]))[0])
+        if h_lost < LIFTOFF_M:
+            out["ended_by"] = f"tipped over while landing at t={lt:.1f}s"
+        else:
+            # it was already falling at that moment, so give the height just before
+            before = (t_lp >= lt - 1.0) & (t_lp <= lt)
+            out["ended_by"] = f"lost control at t={lt:.1f}s, from {alt[before].max():.1f} m up"
+    elif flight["kill_t"] is not None:
         kt = flight["kill_t"]
         z_kill = float(hold(t_lp, z, np.array([kt]))[0])
         vz_kill = float(hold(t_lp, lp["vz"], np.array([kt]))[0])
@@ -324,6 +365,8 @@ def summary(ulog, flight, name):
         out["ended_by"] = (f"kill switch at t={kt:.1f}s, {h_kill:.1f} m above the final resting point, "
                            f"descending at {vz_kill:.1f} m/s")
         out["kill_height_m"] = r(h_kill, 1)
+    elif segs and not flight["landed_at_end"]:
+        out["ended_by"] = "the log ends while it is still in the air"
     else:
         out["ended_by"] = "landing detected, then disarmed"
 
